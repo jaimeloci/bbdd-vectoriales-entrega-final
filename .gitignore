@@ -224,3 +224,9 @@ __marimo__/
 
 # Visual Studio Code
 *.code-workspace
+
+# Aurum Market (datos reservados, cachés de embeddings y volúmenes locales)
+data/
+outputs/embeddings_cache/
+*.npy
+qdrant_storage/

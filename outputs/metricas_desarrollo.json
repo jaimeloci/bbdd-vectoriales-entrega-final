@@ -1,0 +1,14 @@
+{
+  "ndcg_at_10": 0.59742,
+  "recall_at_10": 0.250726,
+  "mrr_at_10": 0.8125,
+  "judged_coverage_at_10": 0.625,
+  "recall_at_10_ann": 0.9875,
+  "min_recall_at_10_ann": 0.9,
+  "latency_p50_ms": 17.2134,
+  "latency_p95_ms": 26.8119,
+  "oracle_latency_p50_ms": 2.4453,
+  "oracle_latency_p95_ms": 3.3736,
+  "filtered_queries_checked": 4,
+  "filtered_brand_leaks": 0
+}

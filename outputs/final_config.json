@@ -1,0 +1,41 @@
+{
+  "embedding": {
+    "model_name": "Snowflake/snowflake-arctic-embed-m-v2.0",
+    "device": "cpu",
+    "batch_size": 16,
+    "effective_max_length": 512,
+    "native_max_length": 8192,
+    "embedding_dim": 768,
+    "truncate_dim": null,
+    "normalize_embeddings": true,
+    "query_prefix": "query: ",
+    "document_prefix": "",
+    "duplicate_prefix": "",
+    "text_strategy": "clean_html",
+    "product_ids_sha256": "6d0f00eb16946c5e28e001b0871f4fa7231a6b9f9d544df118f93bf4b32c3fca"
+  },
+  "qdrant": {
+    "collection_name": "aurum_market_catalog",
+    "distance": "Cosine",
+    "hnsw_m": 16,
+    "hnsw_ef_construct": 100,
+    "hnsw_full_scan_threshold": 1000,
+    "indexing_threshold_kb": 1000,
+    "hnsw_search_ef": 64,
+    "payload_indexes": [
+      "active",
+      "brand"
+    ],
+    "points_count": 15000,
+    "indexed_vectors_count": 15000
+  },
+  "benchmark": {
+    "faiss_num_threads": 1,
+    "warmup_runs": 5,
+    "measured_runs": 50,
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "duplicates": {
+    "status": "pending_calibration"
+  }
+}

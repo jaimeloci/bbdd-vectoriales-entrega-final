@@ -1,0 +1,283 @@
+{
+  "exp_id": "dense_intfloat_multilingual_e5_base_clean_html_len512_sample1500",
+  "timestamp_utc": "2026-12-21T10:19:36.170535+00:00",
+  "config": {
+    "model_name": "intfloat/multilingual-e5-base",
+    "device": "cpu",
+    "batch_size": 16,
+    "effective_max_length": 512,
+    "native_max_length": 512,
+    "embedding_dim": 768,
+    "truncate_dim": null,
+    "normalize_embeddings": true,
+    "query_prefix": "query: ",
+    "document_prefix": "passage: ",
+    "duplicate_prefix": "passage: ",
+    "strategy": "clean_html",
+    "catalog": "catalogo_muestra.csv",
+    "catalog_size": 1500,
+    "encode_seconds": 414.1,
+    "loaded_from_cache": true,
+    "torch_num_threads": 6,
+    "matmul_max_abs_diff": 1.7881393432617188e-07,
+    "canary_top1_hits": 20,
+    "oracle_latency_p50_ms": 0.1201,
+    "oracle_latency_p95_ms": 0.1734
+  },
+  "metrics": {
+    "ndcg_at_10": 0.602919,
+    "recall_at_10": 0.245048,
+    "mrr_at_10": 0.8125,
+    "judged_coverage_at_10": 0.675
+  },
+  "per_query": [
+    {
+      "query_id": "13357",
+      "ndcg_at_k": 0.7446964232916358,
+      "recall_at_k": 0.25806451612903225,
+      "mrr_at_k": 1.0,
+      "judged_coverage_at_k": 0.9,
+      "retrieved_ids": [
+        "B01MV80F5C",
+        "B09BW133YW",
+        "B015FMZ4MQ",
+        "B091BB18QV",
+        "B07S946NHS",
+        "B0937C9GTY",
+        "B07DBQNP1X",
+        "B091BWS8VF",
+        "B08L81WGD7",
+        "B00YMT0IKW"
+      ],
+      "retrieved_labels": [
+        "E",
+        "S",
+        "E",
+        "S",
+        "S",
+        "S",
+        "S",
+        null,
+        "I",
+        "S"
+      ]
+    },
+    {
+      "query_id": "18868",
+      "ndcg_at_k": 0.506622338115963,
+      "recall_at_k": 0.4444444444444444,
+      "mrr_at_k": 1.0,
+      "judged_coverage_at_k": 0.7,
+      "retrieved_ids": [
+        "B07H97VGBP",
+        "B08T9X4XT6",
+        "B079FTG3Z7",
+        "B071P9Y9GD",
+        "B0714N7942",
+        "B07GJNCV8R",
+        "B00CBSC9YE",
+        "B072FRGG6S",
+        "B07G1DXKV2",
+        "B071GFDJSD"
+      ],
+      "retrieved_labels": [
+        "E",
+        null,
+        "I",
+        "I",
+        "E",
+        null,
+        null,
+        "I",
+        "E",
+        "E"
+      ]
+    },
+    {
+      "query_id": "28703",
+      "ndcg_at_k": 0.32730659600126993,
+      "recall_at_k": 0.07692307692307693,
+      "mrr_at_k": 0.5,
+      "judged_coverage_at_k": 0.3,
+      "retrieved_ids": [
+        "B00EZSFO6S",
+        "B08GYFBKD4",
+        "B08M3LJX5H",
+        "B0793T1Q2J",
+        "B07ZRQB28C",
+        "B083BM815K",
+        "B094Y28G6D",
+        "B07V8GBRPW",
+        "B08LYZLJ35",
+        "B01BYFSX6M"
+      ],
+      "retrieved_labels": [
+        null,
+        "E",
+        "E",
+        null,
+        null,
+        "E",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "query_id": "31224",
+      "ndcg_at_k": 0.5666784776959302,
+      "recall_at_k": 0.3333333333333333,
+      "mrr_at_k": 1.0,
+      "judged_coverage_at_k": 0.5,
+      "retrieved_ids": [
+        "B07HP6XKC6",
+        "B006Q8VAL8",
+        "B01B98IYPY",
+        "B01MU31H1P",
+        "B07YY3ZWCP",
+        "B07B8NRM6Q",
+        "B00W46KQ5W",
+        "B01NADH8A4",
+        "B07S13R7QD",
+        "B071LQC67R"
+      ],
+      "retrieved_labels": [
+        "E",
+        "S",
+        "S",
+        "E",
+        null,
+        null,
+        "S",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "query_id": "33633",
+      "ndcg_at_k": 0.02682141781636443,
+      "recall_at_k": 0.0,
+      "mrr_at_k": 0.0,
+      "judged_coverage_at_k": 0.1,
+      "retrieved_ids": [
+        "B07NY97H69",
+        "B07S9W5P46",
+        "B07HHX8TNL",
+        "B07XNYWK4H",
+        "B0161N7XAO",
+        "B07N379P73",
+        "B07WGHD2Z7",
+        "B07XL9JR86",
+        "B01HPZV5NS",
+        "B07YV2KCVB"
+      ],
+      "retrieved_labels": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "C",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "query_id": "38249",
+      "ndcg_at_k": 0.8146361843498886,
+      "recall_at_k": 0.2571428571428571,
+      "mrr_at_k": 1.0,
+      "judged_coverage_at_k": 0.9,
+      "retrieved_ids": [
+        "B09BHVMCC3",
+        "B08BWTFMV4",
+        "B0922JVG1Y",
+        "1683258703",
+        "B082PR44HT",
+        "B07F6QTVK4",
+        "B08Y8G4F6K",
+        "B07WLWYNF3",
+        "B08FMH2YHQ",
+        "B087QYF1WC"
+      ],
+      "retrieved_labels": [
+        "E",
+        "E",
+        "E",
+        null,
+        "S",
+        "E",
+        "S",
+        "E",
+        "E",
+        "E"
+      ]
+    },
+    {
+      "query_id": "43240",
+      "ndcg_at_k": 0.8729485209403984,
+      "recall_at_k": 0.2571428571428571,
+      "mrr_at_k": 1.0,
+      "judged_coverage_at_k": 1.0,
+      "retrieved_ids": [
+        "B08KPYKNWZ",
+        "B08LYB2GP9",
+        "B08FT5QDWJ",
+        "B08MQ42Z6P",
+        "B08ZS57R32",
+        "B08Z76N379",
+        "B096ZQXB5P",
+        "B08N6MJYNM",
+        "B08MJBJWLP",
+        "B08PPFGGK3"
+      ],
+      "retrieved_labels": [
+        "E",
+        "E",
+        "E",
+        "E",
+        "S",
+        "I",
+        "E",
+        "E",
+        "E",
+        "E"
+      ]
+    },
+    {
+      "query_id": "61533",
+      "ndcg_at_k": 0.9636452638863133,
+      "recall_at_k": 0.3333333333333333,
+      "mrr_at_k": 1.0,
+      "judged_coverage_at_k": 1.0,
+      "retrieved_ids": [
+        "B01I5JVBZK",
+        "B07QB8484Y",
+        "B01MSTVEZN",
+        "B07QB8484X",
+        "B079ZYKLFD",
+        "B00WGOY7O8",
+        "B085WY78SG",
+        "B0837V9T36",
+        "B073FB37SL",
+        "B081T55SQF"
+      ],
+      "retrieved_labels": [
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "S"
+      ]
+    }
+  ]
+}
