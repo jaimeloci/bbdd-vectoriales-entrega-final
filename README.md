@@ -62,7 +62,7 @@ bbdd-vectoriales-entrega-final/
    uv sync
    ```
 
-   `uv sync` crea automáticamente `.venv` e instala tanto las dependencias principales como el grupo `dev` (`pytest`, `jupyterlab`, `ruff`).
+   `uv sync` crea automáticamente `.venv` e instala las dependencias principales y de desarrollo (`pytest`, `jupyterlab`, `ruff`). No es necesario activar el entorno manualmente, ya que todos los comandos siguientes se ejecutan mediante `uv run`.
 
 2. **Colocar los datos en `data/`:**
 
