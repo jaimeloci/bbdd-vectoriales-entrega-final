@@ -19,18 +19,18 @@ IS_APPLE_SILICON = platform.system() == "Darwin" and platform.machine() == "arm6
 os.environ.setdefault("FAISS_NUM_THREADS", "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false" if IS_APPLE_SILICON else "true")
 
-import torch
+import torch  # noqa: E402
 
-from src.config import DEFAULT_TOP_K, get_settings
-from src.embeddings import (
+from src.config import DEFAULT_TOP_K, get_settings  # noqa: E402
+from src.embeddings import (  # noqa: E402
     SentenceTransformerEncoder,
     encode_catalog_dataframe,
     load_embedding_matrix,
     save_embedding_matrix,
 )
-from src.evaluate import evaluate_rankings, load_qrels, save_experiment_trace
-from src.oracle_flat import FaissFlatOracle
-from src.preprocessing import TextStrategy, load_catalog, load_csv_safe
+from src.evaluate import evaluate_rankings, load_qrels, save_experiment_trace  # noqa: E402
+from src.oracle_flat import FaissFlatOracle  # noqa: E402
+from src.preprocessing import TextStrategy, load_catalog, load_csv_safe  # noqa: E402
 
 
 def _slugify(value: str) -> str:
@@ -95,7 +95,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--skip-eval",
         action="store_true",
-        help="Omite la evaluación sobre consultas_desarrollo.csv tras generar y cachear los vectores.",
+        help=(
+            "Omite la evaluación sobre consultas_desarrollo.csv "
+            "tras generar y cachear los vectores."
+        ),
     )
     return parser.parse_args()
 
@@ -127,7 +130,8 @@ def main() -> None:
 
     print(
         f"Configuración -> exp_id={exp_id} | catálogo={catalog_filename} ({len(catalog_df):,}) | "
-        f"device={device} | threads={torch_threads} | batch_size={batch_size} | max_length={max_length}"
+        f"device={device} | threads={torch_threads} | "
+        f"batch_size={batch_size} | max_length={max_length}"
     )
 
     encoder = SentenceTransformerEncoder(

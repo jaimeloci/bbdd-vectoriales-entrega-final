@@ -1,0 +1,598 @@
+{
+  "duplicates_config": {
+    "status": "calibrated",
+    "collection_name": "aurum_market_catalog",
+    "encoding_role": "duplicate",
+    "text_strategy": "clean_html",
+    "candidate_k": 10,
+    "hnsw_search_ef": 64,
+    "rule": {
+      "vector_threshold": 0.68,
+      "min_margin": 0.0,
+      "min_title_similarity": 0.0
+    },
+    "dev_metrics": {
+      "total": 14,
+      "true_positives": 7,
+      "false_positives": 0,
+      "true_negatives": 7,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "exact_reference_hits": 7,
+      "exact_reference_recall": 1.0,
+      "top1_reference_hits": 7,
+      "topk_reference_hits": 7
+    },
+    "eval_summary": {
+      "total": 14,
+      "predicted_duplicates": 7,
+      "predicted_non_duplicates": 7
+    }
+  },
+  "dev_predictions": [
+    {
+      "incoming_id": "DEV-DUP-001",
+      "predicted_duplicate": true,
+      "matched_product_id": "B000G3T55M",
+      "score": 0.97677815,
+      "decision_reason": "accepted",
+      "features": {
+        "incoming_id": "DEV-DUP-001",
+        "incoming_title": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro , S",
+        "incoming_brand": "NIKE",
+        "matched_product_id": "B000G3T55M",
+        "matched_title": "NIKE Legasee Legging Swoosh Pantalones Deportivos, Mujer, Negro (Black/White 011), S",
+        "matched_brand": "NIKE",
+        "vector_score": 0.97677815,
+        "second_product_id": "B00MG5Q8TE",
+        "second_score": 0.96574014,
+        "score_margin": 0.011038010000000043,
+        "title_similarity": 0.8571428571428571,
+        "brand_match": true,
+        "candidate_ids": [
+          "B000G3T55M",
+          "B00MG5Q8TE",
+          "B07L99PD13",
+          "B07L98F5QY",
+          "B07KKX238X",
+          "B079NBMV44",
+          "B07W4SYVG2",
+          "B008NLCPAG",
+          "B01AADHNOW",
+          "B07JVMWQSG"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-DUP-002",
+      "predicted_duplicate": true,
+      "matched_product_id": "B07NV4L2W5",
+      "score": 0.89592814,
+      "decision_reason": "accepted",
+      "features": {
+        "incoming_id": "DEV-DUP-002",
+        "incoming_title": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4. - distribuido por meross",
+        "incoming_brand": "meross",
+        "matched_product_id": "B07NV4L2W5",
+        "matched_title": "Interruptor Universal Inteligente con Wi-Fi, con Control Remoto Meross App. Compatible con Alexa, Google Assistant y SmartThings. Modelo MSS710, Paquete de 4.",
+        "matched_brand": "meross",
+        "vector_score": 0.89592814,
+        "second_product_id": "B07PG68NDX",
+        "second_score": 0.8901009,
+        "score_margin": 0.005827240000000011,
+        "title_similarity": 0.975609756097561,
+        "brand_match": true,
+        "candidate_ids": [
+          "B07NV4L2W5",
+          "B07PG68NDX",
+          "B08NP5VCH9",
+          "B083QXT1W4",
+          "B07TK6R9J8",
+          "B07FPCK5KS",
+          "B085SWFHQX",
+          "B07XBS2BQ9",
+          "B094XSFYM7",
+          "B0876TX96T"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-DUP-003",
+      "predicted_duplicate": true,
+      "matched_product_id": "B00BEFAR80",
+      "score": 0.82008016,
+      "decision_reason": "accepted",
+      "features": {
+        "incoming_id": "DEV-DUP-003",
+        "incoming_title": "gel de contacto 250g. | mejora la conductividad de los electrodos tens y ems bien usados o de caucho | gel conductor para electrodos de caucho o parches",
+        "incoming_brand": "axion",
+        "matched_product_id": "B00BEFAR80",
+        "matched_title": "Gel de contacto 250g. axion | Mejora la conductividad de los electrodos TENS y EMS bien usados o de caucho | Gel conductor para electrodos de caucho o parches",
+        "matched_brand": "axion",
+        "vector_score": 0.82008016,
+        "second_product_id": "B001NM0TQY",
+        "second_score": 0.62985563,
+        "score_margin": 0.19022452999999995,
+        "title_similarity": 0.9743589743589743,
+        "brand_match": true,
+        "candidate_ids": [
+          "B00BEFAR80",
+          "B001NM0TQY",
+          "B017Z64MJ6",
+          "B07DM2NVWL",
+          "B09DQ7M25D",
+          "B09DQ78Y8N",
+          "B0013G6QNA",
+          "B00XAD1Y0O",
+          "B008OEG2I8",
+          "B082VVFVYW"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-DUP-004",
+      "predicted_duplicate": true,
+      "matched_product_id": "B076HKFZ8N",
+      "score": 0.97983396,
+      "decision_reason": "accepted",
+      "features": {
+        "incoming_id": "DEV-DUP-004",
+        "incoming_title": "Teka Campana Extractora, Touch Control y Motor ECOPOWER, Modelo DLH 986, Negro, 67 x 90 x 48 cm",
+        "incoming_brand": "Teka",
+        "matched_product_id": "B076HKFZ8N",
+        "matched_title": "Teka - Campana Extractora, Touch Control y Motor ECOPOWER, Modelo DLH 986, Negro, 67 x 90 x 48 cm",
+        "matched_brand": "Teka",
+        "vector_score": 0.97983396,
+        "second_product_id": "B010A0T2WQ",
+        "second_score": 0.6501825,
+        "score_margin": 0.32965146,
+        "title_similarity": 1.0,
+        "brand_match": true,
+        "candidate_ids": [
+          "B076HKFZ8N",
+          "B010A0T2WQ",
+          "B07R1D22XT",
+          "B08BJPC3SJ",
+          "B08PKMPXFN",
+          "B08PV6BRXK",
+          "B07T7WFRXS",
+          "B06X94NW8G",
+          "B07C7GP2XQ",
+          "B07HKJW4RW"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-DUP-005",
+      "predicted_duplicate": true,
+      "matched_product_id": "B07JYHSK27",
+      "score": 0.9361703,
+      "decision_reason": "accepted",
+      "features": {
+        "incoming_id": "DEV-DUP-005",
+        "incoming_title": "[Casio] de CASIO Frogman 35 Aniversario océano de Magma Solar de Radio GWF-1035F-1JR Hombres - distribuido por G-Shock",
+        "incoming_brand": "G-Shock",
+        "matched_product_id": "B07JYHSK27",
+        "matched_title": "G-Shock [Casio] de CASIO Frogman 35 Aniversario océano de Magma Solar de Radio GWF-1035F-1JR Hombres",
+        "matched_brand": "G-Shock",
+        "vector_score": 0.9361703,
+        "second_product_id": "B099KN5P52",
+        "second_score": 0.43825957,
+        "score_margin": 0.49791073,
+        "title_similarity": 0.9285714285714286,
+        "brand_match": true,
+        "candidate_ids": [
+          "B07JYHSK27",
+          "B099KN5P52",
+          "B07Z24D5CY",
+          "B086H2S77G",
+          "B01N6RLOTV",
+          "B07PQLRWQD",
+          "B07MTHFFPS",
+          "B07ZZHWY4K",
+          "B003LSU0EY",
+          "B075RD8625"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-DUP-006",
+      "predicted_duplicate": true,
+      "matched_product_id": "B07N379P73",
+      "score": 0.767753,
+      "decision_reason": "accepted",
+      "features": {
+        "incoming_id": "DEV-DUP-006",
+        "incoming_title": "traje cocinero niño halloween conjunto de camiseta manga larga 2 años blanco",
+        "incoming_brand": "MOMBEBE COSLAND",
+        "matched_product_id": "B07N379P73",
+        "matched_title": "MOMBEBE COSLAND Traje Cocinero Niño Halloween Conjunto de Camiseta Manga Larga 2 Años Blanco",
+        "matched_brand": "MOMBEBE COSLAND",
+        "vector_score": 0.767753,
+        "second_product_id": "B07WPJSVR1",
+        "second_score": 0.4876743,
+        "score_margin": 0.2800787,
+        "title_similarity": 0.9230769230769231,
+        "brand_match": true,
+        "candidate_ids": [
+          "B07N379P73",
+          "B07WPJSVR1",
+          "B081JL22BY",
+          "B0846VGS6B",
+          "B07Y46BNDV",
+          "B097XY6G8Y",
+          "B07PPPNX8C",
+          "B07G9H83CJ",
+          "B097JSB624",
+          "B07YPQ5R29"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-DUP-007",
+      "predicted_duplicate": true,
+      "matched_product_id": "B077FZDNJ2",
+      "score": 0.9384965,
+      "decision_reason": "accepted",
+      "features": {
+        "incoming_id": "DEV-DUP-007",
+        "incoming_title": "Bedsure Manta Cama 90 Invierno - Manta Sofa Grande Polar Reversible de Franela y Sherpa, Manta Sofa Gruesa 150x200 cm de Microfibra Suave y Borreguito, Gris",
+        "incoming_brand": "Bedsure",
+        "matched_product_id": "B077FZDNJ2",
+        "matched_title": "Bedsure Manta Cama 90 Invierno - Manta Sofa Grande Polar Reversible de Franela y Sherpa, Manta Sofa Gruesa 150x200 cm de Microfibra Suave y Borreguito, Gris",
+        "matched_brand": "Bedsure",
+        "vector_score": 0.9384965,
+        "second_product_id": "B077D1V7SJ",
+        "second_score": 0.8275491,
+        "score_margin": 0.11094739999999992,
+        "title_similarity": 1.0,
+        "brand_match": true,
+        "candidate_ids": [
+          "B077FZDNJ2",
+          "B077D1V7SJ",
+          "B07CPR7R2S",
+          "B07X3JP922",
+          "B08C4Z1N63",
+          "B093HH4QZS",
+          "B0861374YV",
+          "B099NG3PPY",
+          "B07V4CJLPR",
+          "B07Z9DKGBR"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-NEW-001",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.44882676,
+      "decision_reason": "below_vector_threshold",
+      "features": {
+        "incoming_id": "DEV-NEW-001",
+        "incoming_title": "Juego educativo magnético para aprender constelaciones",
+        "incoming_brand": "Aula Norte",
+        "matched_product_id": "B07L95S23S",
+        "matched_title": "Caja de Plástico Magnética de Pizarra, 8 Piezas de Marcador Magnético Colorido con Tapa de Borrador, Borrador de Pizarra Blanca Magnética para Escuela Oficina Hogar, 10 Piezas Totalmente",
+        "matched_brand": "Boao",
+        "vector_score": 0.44882676,
+        "second_product_id": "B07S2G3ZQH",
+        "second_score": 0.44214493,
+        "score_margin": 0.00668183,
+        "title_similarity": 0.15384615384615385,
+        "brand_match": false,
+        "candidate_ids": [
+          "B07L95S23S",
+          "B07S2G3ZQH",
+          "8420485187",
+          "B07V9FK7TC",
+          "B07NQVGZGB",
+          "B00VJKTLK0",
+          "B002WJINNI",
+          "B002RGAF82",
+          "B00C3DU6VK",
+          "B01HYFS7KS"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-NEW-002",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.5621407,
+      "decision_reason": "below_vector_threshold",
+      "features": {
+        "incoming_id": "DEV-NEW-002",
+        "incoming_title": "Organizador modular de cables para mesa con seis canales",
+        "incoming_brand": "DeskFlow",
+        "matched_product_id": "B08KSVGWYK",
+        "matched_title": "MOSOTECH Organizador Cables, Cubre Cables de 2 x 3m, Flexible Funda Organizador Cables, Organizador de Cables Mesa, Recoge Cables para Office y PC Escritorio-Blanca (Ø2.6cm y Ø2.2cm)",
+        "matched_brand": "MOSOTECH",
+        "vector_score": 0.5621407,
+        "second_product_id": "B07CXV5JNQ",
+        "second_score": 0.4857932,
+        "score_margin": 0.07634750000000007,
+        "title_similarity": 0.3448275862068966,
+        "brand_match": false,
+        "candidate_ids": [
+          "B08KSVGWYK",
+          "B07CXV5JNQ",
+          "B07282YP5P",
+          "B07DLQSJGH",
+          "B07ML3B5C1",
+          "B003AIBIG4",
+          "B08F46H35B",
+          "B01ARBSND2",
+          "B07MTY6CRY",
+          "B07X2VMHJ5"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-NEW-003",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.5315264,
+      "decision_reason": "below_vector_threshold",
+      "features": {
+        "incoming_id": "DEV-NEW-003",
+        "incoming_title": "Manta de picnic impermeable con mapa celeste",
+        "incoming_brand": "Campo Claro",
+        "matched_product_id": "B06VVVQ72B",
+        "matched_title": "Matador Pocket - Mantas de viaje, Unisex adulto, Alpine Green, Talla única",
+        "matched_brand": "Matador",
+        "vector_score": 0.5315264,
+        "second_product_id": "B00U8O5UMQ",
+        "second_score": 0.4860338,
+        "score_margin": 0.04549259999999994,
+        "title_similarity": 0.1111111111111111,
+        "brand_match": false,
+        "candidate_ids": [
+          "B06VVVQ72B",
+          "B00U8O5UMQ",
+          "B00OE46CI2",
+          "B00U8O5VUC",
+          "B093WJCCWT",
+          "B094925J8D",
+          "B07VVJ79W1",
+          "B075Z861PC",
+          "B07YBKVYQ5",
+          "B01MRKYSW0"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-NEW-004",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.44454694,
+      "decision_reason": "below_vector_threshold",
+      "features": {
+        "incoming_id": "DEV-NEW-004",
+        "incoming_title": "Temporizador visual silencioso para técnicas de estudio",
+        "incoming_brand": "Focus Lab",
+        "matched_product_id": "B083TXK6ZS",
+        "matched_title": "Lampara Escritorio, Iluminacion De Escritorio 5 Modos, 10 Niveles De Brillo, Lámpara Para Escritorio ​Temporizador De 60min & 30 Minutos Para Leer, Estudiar, Cuidado De Ojos, Color Blanco",
+        "matched_brand": "ACADGQ",
+        "vector_score": 0.44454694,
+        "second_product_id": "B082NW9MNF",
+        "second_score": 0.40195766,
+        "score_margin": 0.04258928000000001,
+        "title_similarity": 0.2222222222222222,
+        "brand_match": false,
+        "candidate_ids": [
+          "B083TXK6ZS",
+          "B082NW9MNF",
+          "B00006IQCV",
+          "B00H8PQHBQ",
+          "B000ZJ3KIA",
+          "B07GKW5ZR3",
+          "B007Y4NWQE",
+          "B009AUPD1C",
+          "B01ANT1K1K",
+          "B000WKFF94"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-NEW-005",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.49600828,
+      "decision_reason": "below_vector_threshold",
+      "features": {
+        "incoming_id": "DEV-NEW-005",
+        "incoming_title": "Macetero autorregable de sobremesa con indicador mecánico",
+        "incoming_brand": "Raíz Urbana",
+        "matched_product_id": "B08HQHCS99",
+        "matched_title": "BOGATECO Macetero Jardín Madera para Exteriores | 39 x 39 x 40 cm | Terraza Balcón | Caja Cuadrada | Construcción Robusta y Impregnado | Llega ensamblado | con Agro-Textil | Antracita",
+        "matched_brand": "BOGATECO",
+        "vector_score": 0.49600828,
+        "second_product_id": "B08YYF68FF",
+        "second_score": 0.4862062,
+        "score_margin": 0.009802080000000046,
+        "title_similarity": 0.12903225806451613,
+        "brand_match": false,
+        "candidate_ids": [
+          "B08HQHCS99",
+          "B08YYF68FF",
+          "B0791KDXWR",
+          "B07HB81GLJ",
+          "B07SFGVWFF",
+          "B07253LZM6",
+          "B00R67MCXI",
+          "B07BN7PCLD",
+          "B086Z13PZD",
+          "B08K2SPJ72"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-NEW-006",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.60490674,
+      "decision_reason": "below_vector_threshold",
+      "features": {
+        "incoming_id": "DEV-NEW-006",
+        "incoming_title": "Kit de reparación de cremalleras para equipaje",
+        "incoming_brand": "Ruta Fácil",
+        "matched_product_id": "B07VVXRBSZ",
+        "matched_title": "Kit de Reparación de Cremalleras 85 Piezas Reemplazo de Cremallera con Instale Pinzas para Bolsas de Bricolaje Chaquetas Maletas Mochilas Plata y Negro",
+        "matched_brand": "MaoXinTek",
+        "vector_score": 0.60490674,
+        "second_product_id": "B07T8TL5WB",
+        "second_score": 0.5404031,
+        "score_margin": 0.06450363999999997,
+        "title_similarity": 0.38461538461538464,
+        "brand_match": false,
+        "candidate_ids": [
+          "B07VVXRBSZ",
+          "B07T8TL5WB",
+          "B071L6S1Y6",
+          "B07QVFFV5P",
+          "8413141222",
+          "B09C7X2PG2",
+          "B07JNSD2Q9",
+          "B00STNJJ9S",
+          "B00WT3VJQ0",
+          "B00ZQ6YPIG"
+        ]
+      }
+    },
+    {
+      "incoming_id": "DEV-NEW-007",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.6097493,
+      "decision_reason": "below_vector_threshold",
+      "features": {
+        "incoming_id": "DEV-NEW-007",
+        "incoming_title": "Luz de lectura flexible con pinza y filtro cálido",
+        "incoming_brand": "Noche Clara",
+        "matched_product_id": "B07F3YMKCL",
+        "matched_title": "Luz de Lectura OMERIL Luz de Libro Recargable, 6 LED con 3 Modos de Brillo (Luz Cálido y Blanco), 360 ° Flexible Lampara de Lectura Pinza para Lectores Noche, E-Reader, Estudio, Cama, Tablet",
+        "matched_brand": "OMERIL",
+        "vector_score": 0.6097493,
+        "second_product_id": "B07VZLJTDJ",
+        "second_score": 0.57649183,
+        "score_margin": 0.03325747000000001,
+        "title_similarity": 0.4444444444444444,
+        "brand_match": false,
+        "candidate_ids": [
+          "B07F3YMKCL",
+          "B07VZLJTDJ",
+          "B087CV76YQ",
+          "B0795CJTM4",
+          "B08PK64846",
+          "B07Y2WFMXS",
+          "B07QVNT92J",
+          "B08XTD4KTZ",
+          "B08ZHB1XQB",
+          "B07F7CWV4Q"
+        ]
+      }
+    }
+  ],
+  "eval_predictions": [
+    {
+      "incoming_id": "EVAL-DUP-001",
+      "predicted_duplicate": true,
+      "matched_product_id": "B081JP8CC6",
+      "score": 0.917637,
+      "decision_reason": "accepted"
+    },
+    {
+      "incoming_id": "EVAL-DUP-002",
+      "predicted_duplicate": true,
+      "matched_product_id": "B07GWRF23V",
+      "score": 0.916541,
+      "decision_reason": "accepted"
+    },
+    {
+      "incoming_id": "EVAL-DUP-003",
+      "predicted_duplicate": true,
+      "matched_product_id": "B07S7B3SN2",
+      "score": 0.952549,
+      "decision_reason": "accepted"
+    },
+    {
+      "incoming_id": "EVAL-DUP-004",
+      "predicted_duplicate": true,
+      "matched_product_id": "8417441271",
+      "score": 0.792532,
+      "decision_reason": "accepted"
+    },
+    {
+      "incoming_id": "EVAL-DUP-005",
+      "predicted_duplicate": true,
+      "matched_product_id": "B00JOH9FRO",
+      "score": 0.775724,
+      "decision_reason": "accepted"
+    },
+    {
+      "incoming_id": "EVAL-DUP-006",
+      "predicted_duplicate": true,
+      "matched_product_id": "B01JADTEKE",
+      "score": 0.918263,
+      "decision_reason": "accepted"
+    },
+    {
+      "incoming_id": "EVAL-DUP-007",
+      "predicted_duplicate": true,
+      "matched_product_id": "B01M0G3WP0",
+      "score": 0.926732,
+      "decision_reason": "accepted"
+    },
+    {
+      "incoming_id": "EVAL-NEW-001",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.494281,
+      "decision_reason": "below_vector_threshold"
+    },
+    {
+      "incoming_id": "EVAL-NEW-002",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.561098,
+      "decision_reason": "below_vector_threshold"
+    },
+    {
+      "incoming_id": "EVAL-NEW-003",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.552482,
+      "decision_reason": "below_vector_threshold"
+    },
+    {
+      "incoming_id": "EVAL-NEW-004",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.456345,
+      "decision_reason": "below_vector_threshold"
+    },
+    {
+      "incoming_id": "EVAL-NEW-005",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.545134,
+      "decision_reason": "below_vector_threshold"
+    },
+    {
+      "incoming_id": "EVAL-NEW-006",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.46362,
+      "decision_reason": "below_vector_threshold"
+    },
+    {
+      "incoming_id": "EVAL-NEW-007",
+      "predicted_duplicate": false,
+      "matched_product_id": null,
+      "score": 0.570151,
+      "decision_reason": "below_vector_threshold"
+    }
+  ]
+}

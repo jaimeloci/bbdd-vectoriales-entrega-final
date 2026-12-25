@@ -36,6 +36,35 @@
     "platform": "Windows-11-10.0.26300-SP0"
   },
   "duplicates": {
-    "status": "pending_calibration"
+    "status": "calibrated",
+    "collection_name": "aurum_market_catalog",
+    "encoding_role": "duplicate",
+    "text_strategy": "clean_html",
+    "candidate_k": 10,
+    "hnsw_search_ef": 64,
+    "rule": {
+      "vector_threshold": 0.68,
+      "min_margin": 0.0,
+      "min_title_similarity": 0.0
+    },
+    "dev_metrics": {
+      "total": 14,
+      "true_positives": 7,
+      "false_positives": 0,
+      "true_negatives": 7,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "exact_reference_hits": 7,
+      "exact_reference_recall": 1.0,
+      "top1_reference_hits": 7,
+      "topk_reference_hits": 7
+    },
+    "eval_summary": {
+      "total": 14,
+      "predicted_duplicates": 7,
+      "predicted_non_duplicates": 7
+    }
   }
 }

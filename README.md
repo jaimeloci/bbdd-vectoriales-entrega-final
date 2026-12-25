@@ -9,15 +9,20 @@ Sistema de recuperación semántica, búsqueda filtrada por metadatos y detecci�
 ## Estructura del proyecto
 
 ```text
-aurum-market/
+bbdd-vectoriales-entrega-final/
 ├── data/                         # Ficheros del dataset (no versionados en Git)
 ├── notebooks/                    # Exploración, comparativa de modelos y análisis de errores
 │   ├── 01_eda_y_baseline.ipynb
 │   ├── 02_experimentos_embeddings.ipynb
 │   └── 03_evaluacion_y_errores.ipynb
 ├── outputs/                      # Artefactos generados (resultados CSV, métricas y trazas JSON)
-├── scripts/                      # Scripts CLI reproducibles
-│   └── build_embeddings.py       # Generación cacheada y validación FAISS Flat de los 15.000 vectores
+│   └── experiments/              # Trazas JSON reproducibles por experimento y mutaciones
+├── scripts/                      # Scripts CLI reproducibles (recorrido principal)
+│   ├── build_embeddings.py       # Generación cacheada y validación FAISS Flat de los 15.000 vectores
+│   ├── ingest_qdrant.py          # Creación de esquema, payload indexes e ingesta idempotente
+│   ├── evaluate_qdrant.py        # Evaluación integral, fidelidad ANN, latencias, filtros y entrega ciega
+│   ├── evaluate_duplicates.py    # Calibración de duplicados en desarrollo y exportación ciega
+│   └── apply_events.py           # Aplicación idempotente de eventos_catalogo.csv (2 pasadas)
 ├── src/                          # Lógica reutilizable del pipeline
 │   ├── config.py                 # Variables de entorno y contratos ESCI / UUIDv5
 │   ├── preprocessing.py          # Carga segura, limpieza HTML y verificación SHA-256
@@ -25,14 +30,14 @@ aurum-market/
 │   ├── embeddings.py             # Generación de embeddings por lotes y normalización L2
 │   ├── oracle_flat.py            # Oráculo exacto FAISS IndexFlatIP
 │   ├── qdrant_store.py           # Esquema, payload indexes e ingesta idempotente (SDK nativo)
-│   ├── search.py                 # Interfaz común de búsqueda global y filtrada por marca
+│   ├── search.py                 # Interfaz común de búsqueda global, híbrida (RRF) y filtrada por marca
 │   ├── duplicates.py             # Regla calibrada de detección de altas duplicadas
-│   ├── events.py                 # Aplicación idempotente de eventos_catalogo.csv y visibilidad
 │   └── evaluate.py               # Evaluación integral y exportación de artefactos
-├── tests/                        # Pruebas de contratos, filtros, mutaciones y salidas
+├── tests/                        # Pruebas automatizadas de contratos, filtros, mutaciones y salidas
 ├── docker-compose.yml            # Despliegue local persistente de Qdrant
 ├── pyproject.toml                # Dependencias gestionadas con uv
 ├── .env.example                  # Plantilla de configuración sin secretos
+├── .gitignore                    # Exclusión de secretos, datos, volúmenes y cachés locales
 └── README.md
 ```
 
@@ -119,28 +124,34 @@ Comprobar estado del servicio:
 curl http://localhost:6333/healthz
 ```
 
-### 2. Generar embeddings, ingerir, evaluar y exportar artefactos
+### 2. Generar embeddings, ingerir, evaluar y validar mutaciones
 
 ```bash
 # 1) Generación reproducible (y cacheada en outputs/embeddings_cache/) de los 15.000 vectores del modelo ganador + validación FAISS Flat
+# Tiempo estimado en CPU: ~70–75 min la primera vez; < 5 s si reutiliza la caché .npy
 uv run python scripts/build_embeddings.py
 
-# 2) Ingesta idempotente del catálogo completo (15.000 productos) en Qdrant
-uv run python -m src.qdrant_store --mode catalog
+# 2) Ingesta idempotente del catálogo completo (15.000 productos) en Qdrant (crea payload indexes active y brand antes de ingerir)
+# Repetir el comando mantiene exactamente 15.000 puntos sin duplicados (~11–15 s en local)
+uv run python scripts/ingest_qdrant.py
 
-# 3) Evaluación completa: métricas de desarrollo, fidelidad ANN, latencias p50/p95 y exportación de resultados
-uv run python -m src.evaluate
+# 3) Evaluación integral: métricas de desarrollo, fidelidad ANN vs. FAISS Flat, latencias p50/p95, verificación de 0 fugas en las 4 marcas filtradas y exportación de la entrega ciega (~20–30 s)
+uv run python scripts/evaluate_qdrant.py
 
-# 4) Prueba de mutaciones (24 eventos ordenados × 2 pasadas) en colección aislada
-uv run python -m src.events
+# 4) Control de altas duplicadas: calibración en desarrollo (vector_threshold=0.68) y exportación de las 14 predicciones ciegas (~20–30 s)
+uv run python scripts/evaluate_duplicates.py
+
+# 5) Prueba de mutaciones e idempotencia (24 eventos ordenados × 2 pasadas) en la colección aislada aurum_market_events (< 1 s por pasada; mantiene aurum_market_catalog intacta)
+uv run python scripts/apply_events.py
 ```
 
 **Artefactos generados en `outputs/`:**
 
-- `outputs/resultados_busqueda.csv` — Top-10 por cada una de las 12 consultas ciegas (120 filas).
-- `outputs/resultados_duplicados.csv` — Predicción, candidato y score para las 14 altas ciegas.
-- `outputs/metricas_desarrollo.json` — `ndcg_at_10`, `recall_at_10`, `mrr_at_10`, `latency_p50_ms` y `latency_p95_ms`.
-- `outputs/final_config.json` — Configuración final congelada (modelo, preprocesamiento, dimensión, normalización, parámetros HNSW y umbral de duplicados).
+- `outputs/resultados_busqueda.csv` — Top-10 (10 IDs únicos y válidos) por cada una de las 12 consultas ciegas (120 filas).
+- `outputs/resultados_duplicados.csv` — Predicción, candidato (`matched_product_id` cuando es positivo) y score para las 14 altas ciegas.
+- `outputs/metricas_desarrollo.json` — `ndcg_at_10`, `recall_at_10`, `mrr_at_10`, `recall_at_10_ann`, `latency_p50_ms`, `latency_p95_ms` y `filtered_brand_leaks` (regenerables en un solo comando mediante `uv run python scripts/evaluate_qdrant.py`).
+- `outputs/final_config.json` — Configuración final congelada (modelo, preprocesamiento, dimensión, normalización, parámetros HNSW y regla calibrada de duplicados).
+- `outputs/experiments/*.json` — Trazas JSON detalladas de cada experimento (BM25, modelos densos, Qdrant HNSW, duplicados y mutaciones en `catalog_events_aurum_market_events.json`).
 
 ### 3. Ejecutar la suite completa de tests
 
@@ -148,9 +159,11 @@ uv run python -m src.events
 uv run pytest -v
 ```
 
+Verifica automáticamente contratos de datos (preservación de marca `'NAN'` y checksums SHA-256), oráculo FAISS Flat, idempotencia de ingesta, prefiltrado por marca (0 fugas), control de duplicados, mutaciones y formato de los artefactos de salida.
+
 ### 4. (Opcional) Comparativa adicional en 15.000 productos y cuadernos de análisis
 
-Para reproducir también la evaluación del modelo denso de referencia (`intfloat/multilingual-e5-small`) sobre los 15.000 productos frente al modelo ganador (~30–35 min en CPU):
+Para reproducir también la evaluación del modelo denso de referencia (`intfloat/multilingual-e5-small`) sobre los 15.000 productos frente al modelo ganador (~18–20 min en CPU):
 
 ```bash
 uv run python scripts/build_embeddings.py --model intfloat/multilingual-e5-small --strategy clean_html --max-length 512
@@ -190,7 +203,7 @@ docker compose down -v
 - **Conflicto OpenMP en macOS Apple Silicon (`OMP: Error #15: Initializing libomp.dylib`):**  
   Puede ocurrir al importar `faiss` y `torch` en el mismo proceso. Ejecuta sin fijar `OMP_NUM_THREADS=1` globalmente (para no frenar PyTorch en ARM64):
   ```bash
-  KMP_DUPLICATE_LIB_OK=TRUE uv run python -m src.evaluate
+  KMP_DUPLICATE_LIB_OK=TRUE uv run python scripts/evaluate_qdrant.py
   ```
 
 - **Error de memoria durante la codificación de los 15.000 productos:**  

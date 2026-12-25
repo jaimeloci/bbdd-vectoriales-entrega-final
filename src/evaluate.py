@@ -1,16 +1,16 @@
 """Métricas de evaluación ESCI y trazabilidad de experimentos para Aurum Market."""
 
+import csv
 import json
 import math
-import csv
 import time
-import numpy as np
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+import numpy as np
+from pydantic import BaseModel, ConfigDict
 
 from src.config import (
     DEFAULT_TOP_K,

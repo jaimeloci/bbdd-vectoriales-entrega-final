@@ -1,6 +1,6 @@
 {
   "exp_id": "dense_intfloat_multilingual_e5_small_raw_len512_sample1500",
-  "timestamp_utc": "2026-12-21T10:19:23.309254+00:00",
+  "timestamp_utc": "2026-12-25T11:54:22.610412+00:00",
   "config": {
     "model_name": "intfloat/multilingual-e5-small",
     "device": "cpu",
@@ -21,8 +21,8 @@
     "torch_num_threads": 6,
     "matmul_max_abs_diff": 1.7881393432617188e-07,
     "canary_top1_hits": 20,
-    "oracle_latency_p50_ms": 0.0549,
-    "oracle_latency_p95_ms": 0.0809
+    "oracle_latency_p50_ms": 0.0658,
+    "oracle_latency_p95_ms": 0.0727
   },
   "metrics": {
     "ndcg_at_10": 0.642699,

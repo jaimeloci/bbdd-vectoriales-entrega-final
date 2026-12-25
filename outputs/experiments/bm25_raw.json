@@ -1,14 +1,14 @@
 {
   "exp_id": "bm25_raw",
-  "timestamp_utc": "2026-12-19T13:42:32.825993+00:00",
+  "timestamp_utc": "2026-12-25T12:10:40.157276+00:00",
   "config": {
     "retriever": "BM25Okapi",
     "strategy": "raw",
     "k1": 1.5,
     "b": 0.75,
     "catalog_size": 15000,
-    "index_seconds": 2.741,
-    "avg_query_ms": 24.092
+    "index_seconds": 2.413,
+    "avg_query_ms": 21.486
   },
   "metrics": {
     "ndcg_at_10": 0.508759,
